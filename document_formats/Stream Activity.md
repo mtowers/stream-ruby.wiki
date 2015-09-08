@@ -1,16 +1,15 @@
 A "fanned-out" representation of an activity, annotated with the ID entity being notified of the original event, and a list of the components in the original activity that the owner was following at the time the Stream Activity was generated.
 
-##### [Source Code :arrow_right:](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/stream/activity/stream_activity.rb)
+### [Source Code :arrow_right:](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/stream/activity/stream_activity.rb)
 
-##### Attributes
+## Attributes
 Property | Value | Required | Description
 --- | --- | --- | ---
-object | [Object](https://github.com/RealSelf/sockeye/wiki/Formats#object) | false | The owner of the stream activity.
-activity     | [Activity](https://github.com/RealSelf/sockeye/wiki/Formats#activity) | true | The original activity that was fanned out
-reasons    | Array[[Objekt](https://github.com/RealSelf/sockeye/wiki/Formats#object)] | true | Objects contained in the Activity that the user was following at the time the StreamActivity was created
+object | [Objekt](Objekt) | false | The owner of the stream activity.
+activity     | [Activity](Activity) | true | The original activity that was fanned out
+reasons    | Array[[Objekt](Objekt)] | true | Objects contained in the Activity that the user was following at the time the StreamActivity was created
 
-
-##### Example
+## Example
 In the following example, `dr:26490` answered `question:1091821` and `user:1234` was following `dr:26490` at the time the question was answered.
 
 ```json

@@ -1,7 +1,8 @@
 An Activity annotated with the Objekts that follow each activity component.  The document structure is identical to [Activity](Activity.md) with the exception each Objekt in the activity also contains a `followers` array.
 
-#### [Source Code :arrow_right:](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/stream/activity/followed_activity.rb)
+### [Source Code :arrow_right:](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/stream/activity/followed_activity.rb)
 
+## Attributes
 Property | Value | Required | Description
 --- | --- | --- | ---
 actor.followers | Array | true | Entities that follow the actor.
@@ -9,8 +10,7 @@ object.followers | Array | true | Entities that follow `object` entity in the ac
 target.followers | Array | true | Entities that follow the target.
 extensions[XXX].followers | Array | true | Entities that follow a given activity extension entity
 
-
-##### Example
+## Example
 ```json
 {
   "title": "dr(57433) author answer(1050916) about question(1048591)",

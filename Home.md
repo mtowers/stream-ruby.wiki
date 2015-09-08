@@ -7,7 +7,7 @@ Based on combination of free and open source technologies, it has proven to be a
 * [Installation]() - Setting up required dependencies (mongodb, rabbitmq)
 * [Publishing an Activity]() - How to create an Activity and publish it to RabbitMQ.
 * [Processing Activities]() - Create a daemon and attach it to RabbitMQ
-* [Document Formats](Document%20Formats.md) - Structure and description of the JSON documents
+* [Document Formats](Document-Formats) - Structure and description of the JSON documents
  * Activity
  * Digest
  * Feed

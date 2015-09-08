@@ -2,13 +2,13 @@ Throughout the framework, all entities are represented _by reference_ using a co
 
 ### [Source Code :arrow_right:](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/stream/activity/objekt.rb)
 
-### Attributes
+## Attributes
 Property | Value | Required | Description
 --- | --- | --- | ---
 type | String | true | The data type of the object
 id   | String | true | A unique ID for an instance of the object of the specified type
 
-#### Example
+## Example
 ```json
 "actor": {
   "type": "user",

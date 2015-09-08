@@ -2,7 +2,7 @@ An extensible document structure designed to represent a summary of activities o
 
 The implementation here makes no assumptions about the type of content being summarized.  Consumers of the digest document are responsible for implementing a [Summarizable](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/stream/digest/summarizable.rb) class that contains the logic for summarizing a series of related activities.
 
-### Attributes
+## Attributes
 Property | Value | Required | Description
 --- | --- | --- | ---
 [interval](#interval) | Integer | true | The time interval in seconds over which the digest document summarizes activities
@@ -13,7 +13,7 @@ Property | Value | Required | Description
 [version](#version) | Integer | true | The version of the digest document format
 ---
 
-#### `interval`
+### `interval`
 An integer representing the time span in seconds covered by the digest.
 
 ##### Example:
@@ -22,7 +22,7 @@ An integer representing the time span in seconds covered by the digest.
 "interval": 86400
 ```
 
-#### `owner`
+### `owner`
 A hash containing a [Objekt](Objekt.md) representing the owner (recipient) of the digest.
 
 ##### Example:
@@ -34,7 +34,7 @@ A hash containing a [Objekt](Objekt.md) representing the owner (recipient) of th
 ```
 ---
 
-#### `stats`
+### `stats`
 A hash representing the number of objects of each data type that are being summarized in the digest.  For example, a key-value pair of `"dr" : 4`, would indicate that of the doctors that the owner (recipient) of the digest follows, 4 of them had activity included in the current digest.  
 
 _Note:  Data types with no activity in the current digest period will be omitted from the `stats` hash._
@@ -49,7 +49,7 @@ _Note:  Data types with no activity in the current digest period will be omitted
 ```
 ---
 
-#### `summaries`
+### `summaries`
 
 A hash with keys representing the data types being summarized, and values representing instances of each data type being summarized.  The value stored under each content type key is also a hash, where each key is the ID of a content item, and the associated value is the detail of the activity around that item.
 
@@ -93,14 +93,14 @@ The type of digest that the document represents.  While not enforced by the dige
 * `subscriptions` - The digest contains activity around content that the owner *follows* but did not create.  e.g. Someone added a photo to an album you follow, added an entry to their wall, etc.
 * `messages` - The digest contains a summary of private messages the owner has received from other users.
 
-#### Example:
+##### Example:
 
 ```json
 "type" : “notifications”
 ```
 ---
 
-#### `version`
+### `version`
 A version number representing the format of the digest document.  The only legal value is `1`.
 
 ##### Example:

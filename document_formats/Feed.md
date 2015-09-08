@@ -2,7 +2,7 @@ A chronologically ordered list of [stream-activities](#stream-activity).  In a g
 
 ### [Source Code :arrow_right:](https://github.com/RealSelf/stream-ruby/tree/master/lib/realself/feed)
 
-### Attributes
+## Attributes
 Property | Value | Required | Description
 --- | --- | --- | ---
 count      | Integer (1..100) | true  | Number of stream-activities contained the current page of the feed. |
@@ -10,7 +10,7 @@ before     | String   | false | [BSON ObjectId](http://docs.mongodb.org/manual/r
 after      | String   | false | [BSON ObjectId of the stream-activity that was requested as the lower boundary |
 stream_items | Array    | true  | A JSON array of stream-activities |
 
-### Example
+## Example
 ```json
 {
   "count": 1,
