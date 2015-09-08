@@ -1,1 +1,25 @@
-Welcome to the stream-ruby wiki!
+stream-ruby is a production-tested framework for creating social status feeds and asynchronous event processing.
+
+Based on combination of free and open source technologies, it has proven to be a robust and resilient framework responsible for routing and processing millions of application events daily.
+
+### Getting Started
+* [Why we built it]() - What problems needed solving and what alternatives are out there?
+* [Installation]() - Setting up required dependencies (mongodb, rabbitmq)
+* [Publishing an Activity]() - How to create an Activity and publish it to RabbitMQ.
+* [Processing Activities]() - Create a daemon and attach it to RabbitMQ
+* [Document Formats](Document%20Formats.md) - Structure and description of the JSON documents
+ * Activity
+ * Digest
+ * Feed
+ * Followed Activity
+ * Objekt
+ * Stream Activity
+* [Roadmap, Contributions & Bugs]() - What's next and how we plan to get there
+
+### Dependencies & References
+* [activitystrea.ms](http://activitystrea.ms/) - The basis and inspiration for the Activity document.
+* [AMQP](http://www.amqp.org/) - Advanced Message Queueing Protocol
+* [mongodb](https://www.mongodb.org/) - Used as the persistent store for feeds, timelines and event logs.
+* [RabbitMQ](https://www.rabbitmq.com/) - Message routing, subscriptions and queueing with AMQP.
+* [sample-daemon](https://github.com/RealSelf/sample-daemon) - A reference daemon implementation built on [sneakers.io](http://sneakers.io/) and [stream-ruby](https://github.com/RealSelf/stream-ruby)
+* [sneakers.io](http://sneakers.io/) - Sneakers is a high-performance background-job processing framework based on RabbitMQ.
