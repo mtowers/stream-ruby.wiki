@@ -3,11 +3,11 @@
 Based on combination of free and open source technologies, it has proven to be a robust and resilient framework responsible for routing and processing millions of application events daily.
 
 ### Getting Started
-* [Why We Built It]() - What problems needed solving and what alternatives are out there?
+* [Why We Built It](Why-We-Built-It) - What problems needed solving and what alternatives are out there?
 * [Service Topology](Service-Topology) - Logical network architecture diagram
-* [Installation]() - Setting up required dependencies (mongodb, rabbitmq)
+* [Installation](Installation) - Setting up required dependencies (mongodb, rabbitmq)
 * [Publishing an Activity](Publishing-an-Activity) - How to create an Activity and publish it to RabbitMQ.
-* [Processing Activities]() - How to create a stream daemon and attach it to RabbitMQ
+* [Processing Activities](Processing-Activities) - How to create a stream daemon and attach it to RabbitMQ
 
 ### Documentation
 * [Fanout Daemon](Fanout-Daemon) - Accept new activities, look up followers, publish 'fanned out' stream activities
