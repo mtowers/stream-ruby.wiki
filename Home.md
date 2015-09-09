@@ -6,7 +6,7 @@ Based on combination of free and open source technologies, it has proven to be a
 * [Why We Built It]() - What problems needed solving and what alternatives are out there?
 * [Service Topology](Service-Topology) - Logical network architecture diagram
 * [Installation]() - Setting up required dependencies (mongodb, rabbitmq)
-* [Publishing an Activity]() - How to create an Activity and publish it to RabbitMQ.
+* [Publishing an Activity](Publishing-an-Activity) - How to create an Activity and publish it to RabbitMQ.
 * [Processing Activities]() - Create a daemon and attach it to RabbitMQ
 * [Document Formats](Document-Formats) - Structure and description of the JSON documents
  * Activity
