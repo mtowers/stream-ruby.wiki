@@ -3,7 +3,7 @@
 Based on combination of free and open source technologies, it has proven to be a robust and resilient framework responsible for routing and processing millions of application events daily.
 
 ### Getting Started
-* [Why we built it]() - What problems needed solving and what alternatives are out there?
+* [Why We Built It]() - What problems needed solving and what alternatives are out there?
 * [Service Topology](Service-Topology) - Logical network architecture diagram
 * [Installation]() - Setting up required dependencies (mongodb, rabbitmq)
 * [Publishing an Activity]() - How to create an Activity and publish it to RabbitMQ.
