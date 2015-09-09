@@ -8,14 +8,12 @@ Based on combination of free and open source technologies, it has proven to be a
 * [Installation]() - Setting up required dependencies (mongodb, rabbitmq)
 * [Publishing an Activity](Publishing-an-Activity) - How to create an Activity and publish it to RabbitMQ.
 * [Processing Activities]() - Create a daemon and attach it to RabbitMQ
+
+### Documentation
+* [Fanout Daemon](Fanout-Daemon) - Accept new activities, look up followers, publish 'fanned out' stream activities
+* [Feed Daemon](Feed-Daemon) - Accept new stream activities and persist them to feed storage
 * [Document Formats](Document-Formats) - Structure and description of the JSON documents
- * Activity
- * Digest
- * Feed
- * Followed Activity
- * Objekt
- * Stream Activity
-* [Roadmap, Contributions & Bugs]() - What's next and how we plan to get there
+* [Roadmap, Contributions & Bugs](Roadmap) - What's next and how we plan to get there
 
 ### Dependencies & References
 * [activitystrea.ms](http://activitystrea.ms/) - The basis and inspiration for the Activity document.
