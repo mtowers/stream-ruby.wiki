@@ -7,11 +7,12 @@ Based on combination of free and open source technologies, it has proven to be a
 * [Service Topology](Service-Topology) - Logical network architecture diagram
 * [Installation]() - Setting up required dependencies (mongodb, rabbitmq)
 * [Publishing an Activity](Publishing-an-Activity) - How to create an Activity and publish it to RabbitMQ.
-* [Processing Activities]() - Create a daemon and attach it to RabbitMQ
+* [Processing Activities]() - How to create a stream daemon and attach it to RabbitMQ
 
 ### Documentation
 * [Fanout Daemon](Fanout-Daemon) - Accept new activities, look up followers, publish 'fanned out' stream activities
 * [Feed Daemon](Feed-Daemon) - Accept new stream activities and persist them to feed storage
+* [Feed Service](Feed-Service) - REST service for retrieving feeds
 * [Document Formats](Document-Formats) - Structure and description of the JSON documents
 * [Roadmap, Contributions & Bugs](Roadmap) - What's next and how we plan to get there
 
