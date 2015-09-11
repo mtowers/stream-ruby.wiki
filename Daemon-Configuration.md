@@ -49,7 +49,7 @@ RealSelf::Daemon::StreamActivityWorker.configure(worker_config)
 Parameter | type | Description
 ---|---|---
 `enable_dlx` | bool | Route `:reject`ed messages to a dead letter exchange of the name `dlx.[YOUR QUEUE NAME]`
-`enclosure` | Module | (optinal) Provides a common location for the implementation of exception handling across all handler instances. See [Enclosures]().
+`enclosure` | Module | (optinal) Provides a common location for the implementation of exception handling across all handler instances. See [Enclosures](Implementing-Handlers#enclosures).
 `exchange_name` | String | The RabbitMQ exchange name
 `handler_params` | Hash | Initialization parameters for handler instances
 `queue_name` | String | The RabbitMQ queue name
