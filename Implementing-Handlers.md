@@ -7,6 +7,22 @@ A stream handler may be implemented as a simple Ruby class that meets the follow
 1. Call `register_handler` the routing key and activity type that the handler consumes.
 1. (optional) Error handling with an Enclosure
 
+```ruby
+class MyActivityHandler
+  include RealSelf::Handler::Activity
+
+  ##
+  # @param RealSelf::Stream::Activity
+  def handle activity
+    RealSelf::logger.info "[#{Time.now}] HANDLER HANDLING: #{activity}"
+
+    :ack
+  end
+
+  register_handler 'user.upload.photo'
+end
+```
+
 ### Handler Modules
 The included handler module shoudl match the document/activity type that the handler will process. Available options are:
 ```ruby
