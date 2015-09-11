@@ -1,6 +1,5 @@
 Once you've finished [creating a configuring a daemon](Daemon-Configuration) to process your activities, you're ready to start implementing handlers for the activities published by your application.
 
-## Create a Handler
 A stream handler may be implemented as a simple Ruby class that meets the following requirements:
 
 1.  Include the [`RealSelf::Handler` module](https://github.com/RealSelf/stream-ruby/tree/master/lib/realself/handler) that matches the document type of the expected activity.
