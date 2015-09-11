@@ -41,7 +41,7 @@ Response | Description
 `:reject` | The message was NOT handled.  If configured, the message will be routed to your dead letter exchange. otherwise it will be dropped.
 
 ### `register_handler`
-The `register_handler` method is provided by the included handler module and serves to bind your RabbitMQ queue to the appropriate routing keys and route messages with matching keys to the appropriate handler.  The method takes a single argument that matches the routing key and activity prototype associated with the current handler and _must be called at class-load time_.
+The `register_handler` method is provided by the included handler module and serves to bind your RabbitMQ queue to the appropriate routing keys and route messages with matching keys to the appropriate handler(s).  The method takes a single argument that matches the routing key and activity prototype associated with the current handler and _must be called at class-load time_.
 
 * A single handler class may register for multiple routing keys by calling this method once for each key.
 * If multiple handlers register the same routing key, `handle` will be called in each handler in an unspecified order.
