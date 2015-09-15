@@ -53,7 +53,7 @@ The return values from `handle` follow the Sneakers [Message Handling Semantics]
 Response | Description
 ---|---
 `:ack` | The message was successfully handled
-`:requeue` | The message was NOT handled.  Requeue for anothe rattempt
+`:requeue` | The message was NOT handled.  Requeue for another attempt
 `:reject` | The message was NOT handled.  If configured, the message will be routed to your dead letter exchange. otherwise it will be dropped.
 
 ### `register_handler`
@@ -66,7 +66,7 @@ The `register_handler` method is provided by the included handler module and ser
 class MyHandler
   include RealSelf::Handler::Activity
 
-  def handle activty
+  def handle activity
     # ...
   end
 
