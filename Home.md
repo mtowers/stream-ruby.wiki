@@ -10,9 +10,9 @@ Based on combination of free and open source technologies, it has proven to be a
 * [Processing Activities](Processing-Activities) - How to create a stream daemon and attach it to RabbitMQ
 
 ### Documentation
-* [Fanout Daemon](Fanout-Daemon) - Accept new activities, look up followers, publish 'fanned out' stream activities
+* [Fanout Service](Fanout-Service) - Accept new activities, look up followers, publish 'fanned out' stream activities
 * [Feed Daemon](Feed-Daemon) - Accept new stream activities and persist them to feed storage
-* [Feed Service](Feed-Service) - REST service for retrieving feeds
+* [Feed Service](Feed-Service) - REST service and daemon for storing and retrieving feeds
 * [Document Formats](Document-Formats) - Structure and description of the JSON documents
 * [Daemon Configuration](Daemon-Configuration) - Configuration options and startup of stream daemons
 * [Message Handlers](Message Handlers) - Creating handlers to process your custom activity types
