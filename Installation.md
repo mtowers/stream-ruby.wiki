@@ -1,7 +1,7 @@
 The primary components required to set up a feed system are:
 
 * MongoDB (~> 2.6.0)
-* RabbitMQ (~> 3.5.0)
+* RabbitMQ (~> 3.5.5)
 * Ruby (~> 2.2.2)
 
 ## MongoDB
