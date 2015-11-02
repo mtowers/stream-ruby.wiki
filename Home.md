@@ -11,7 +11,6 @@ Based on combination of free and open source technologies, it has proven to be a
 
 ### Documentation
 * [Fanout Service](Fanout-Service) - Accept new activities, look up followers, publish 'fanned out' stream activities
-* [Feed Daemon](Feed-Daemon) - Accept new stream activities and persist them to feed storage
 * [Feed Service](Feed-Service) - REST service and daemon for storing and retrieving feeds
 * [Document Formats](Document-Formats) - Structure and description of the JSON documents
 * [Daemon Configuration](Daemon-Configuration) - Configuration options and startup of stream daemons
