@@ -128,7 +128,7 @@ class MyNewsfeed < RealSelf::Feed::Permanent
     case stream_activity.prototype
 
     when 'user.redact.activity'
-      redact stream_activity.activity.object.id
+      redact(stream_activity.owner.type, stream_activity.activity.object.id)
 
     else
       insert(owner, stream_activity) # implemented by RealSelf::Feed::Permanent
