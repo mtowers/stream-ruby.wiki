@@ -137,7 +137,6 @@ end
 ```
 
 ### Digest Handler
-#### Activity Handler Example
 The following example will listen for activities with the prototype and routing key of `cron.send.digest` and log the activity as JSON.
 ```ruby
 class MyActivityHandler
