@@ -9,7 +9,7 @@ Based on combination of free and open source technologies, it has proven to be a
 * [Publishing an Activity](Publishing-an-Activity) - How to create an Activity and publish it to RabbitMQ.
 * [Processing Activities](Processing-Activities) - How to create a stream daemon and attach it to RabbitMQ
 
-### Documentation
+### Documentation & Examples
 * [Daemon Configuration](Daemon-Configuration) - Configuration options and startup of stream daemons
 * [Document Formats](Document-Formats) - Structure and description of the JSON documents
 * [Fanout Handler](https://github.com/RealSelf/sample-stream-service/blob/master/lib/fanout_handler.rb) :arrow_upper_right: - A sample daemon handler that will accept new activities, look up followers, publish 'fanned out' stream activities
