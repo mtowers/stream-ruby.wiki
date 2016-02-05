@@ -1,6 +1,6 @@
 **`stream-ruby`** is a production-tested framework for creating social status feeds and asynchronous event processing.
 
-Based on combination of free and open source technologies, it has proven to be a robust and resilient framework responsible for routing and asychronously processing over 30 million application events daily.
+Based on combination of free and open source technologies, it has proven to be a robust and resilient framework responsible for routing and asynchronously processing over 30 million application events daily.
 
 ### Getting Started
 * TODO [Why We Built It](Why-We-Built-It) - What problems needed solving and what alternatives are out there?
@@ -13,7 +13,7 @@ Based on combination of free and open source technologies, it has proven to be a
 * [Daemon Configuration](Daemon-Configuration) - Configuration options and startup of stream daemons
 * [Document Formats](Document-Formats) - Structure and description of the JSON documents
 * [Fanout Handler](https://github.com/RealSelf/sample-stream-service/blob/master/lib/fanout_handler.rb) :arrow_upper_right: - A sample daemon handler that will accept new activities, look up followers, publish 'fanned out' stream activities
-* [Feeds](Feeds) - Supported feed types and features (Capped, Permanant, TTL, Redactable, Unread Countable)
+* [Feeds](Feeds) - Supported feed types and features (Capped, Permanent, TTL, Redactable, Unread Countable)
 * [Feed Handler](https://github.com/RealSelf/sample-stream-service/blob/master/lib/newsfeed.rb) :arrow_upper_right: : - A sample handler for creating unique social news feeds for users.
 * [Message Handlers](Implementing-Handlers) - Create handlers to process your custom activity types in your [Feed Service](Feed-Service) daemon.
 * [Sample Stream Service](https://github.com/RealSelf/sample-stream-service) :arrow_upper_right: - A reference implementation of a stream daemon and REST service.
