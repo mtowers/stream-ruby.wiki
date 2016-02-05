@@ -12,11 +12,13 @@ Based on combination of free and open source technologies, it has proven to be a
 ### Documentation
 * [Daemon Configuration](Daemon-Configuration) - Configuration options and startup of stream daemons
 * [Document Formats](Document-Formats) - Structure and description of the JSON documents
-* TODO [Fanout Daemon](Fanout-Daemon) - Accept new activities, look up followers, publish 'fanned out' stream activities
+* [Fanout Handler](https://github.com/RealSelf/sample-stream-service/blob/master/lib/fanout_handler.rb) - A sample daemon handler that will accept new activities, look up followers, publish 'fanned out' stream activities
 * [Feeds](Feeds) - Supported feed types and features (Capped, Permanant, TTL, Redactable, Unread Countable)
-* TODO [Feed Service](Feed-Service) - A single repository that contains both a Sinatra REST service for retrieving feeds and a [sneakers.io](http://sneakers.io) daemon for inserting new activities in to feed collections.
+* [Feed Handler](https://github.com/RealSelf/sample-stream-service/blob/master/lib/newsfeed.rb) - A sample handler for creating unique social news feeds for users.
 * [Message Handlers](Implementing-Handlers) - Create handlers to process your custom activity types in your [Feed Service](Feed-Service) daemon.
+* [Sample Stream Service](https://github.com/RealSelf/sample-stream-service) - A reference implementation of a stream daemon and REST service.
 * TODO [Roadmap, Contributions & Bugs](Roadmap) - What's next and how we plan to get there
+* [REST Service](https://github.com/RealSelf/sample-stream-service/blob/master/lib/rest_app.rb) - A sample REST service for managing a social graph of follow relationships, paged retrieval of a user newsfeed, unread item counts for newsfeeds and synchronous fanout of new activities.
 
 ### Dependencies & References
 * [activitystrea.ms](http://activitystrea.ms/) - The basis and inspiration for the Activity document.
