@@ -4,19 +4,20 @@ All of the configuration and startup code for the sample-daemon can be found in 
 The sample-daemon uses standard [Sneakers configuration options](https://github.com/jondot/sneakers/wiki/Configuration).
 ```ruby
 Sneakers.configure({
-  :ack           => true,
-  :amqp          => ENV.fetch('RABBITMQ_URL', 'amqp://guest:guest@localhost:5672'),
-  :daemonize     => false,
-  :durable       => true,
-  :env           => ENV.fetch('DAEMON_ENV','development'),
-  :exchange_type => 'topic',
-  :heartbeat     => 100,
-  :log           => ENV.fetch('DAEMON_LOG', STDOUT),
-  :metrics       => Sneakers::Metrics::NewrelicMetrics.new,
-  :pid_path      => File.dirname(__FILE__) + '/sneakers.pid',
-  :prefetch      => 1,
-  :threads       => 1,
-  :workers       => 1
+  :ack              => true,
+  :amqp             => ENV.fetch('RABBITMQ_URL', 'amqp://guest:guest@localhost:5672'),
+  :daemonize        => false,
+  :durable          => true,
+  :env              => ENV.fetch('DAEMON_ENV','development'),
+  :exchange_type    => 'topic',
+  :heartbeat        => 100,
+  :log              => ENV.fetch('DAEMON_LOG', STDOUT),
+  :metrics          => (Sneakers::Metrics::NewrelicMetrics.new if ENV['NEW_RELIC_LICENSE_KEY']),
+  :prefetch         => 1,
+  :retry_max_times  => 3,
+  :retry_timeout    => 10000, # msec
+  :threads          => 1, # don't use > 1 - use more workers instead
+  :workers          => 1
 })
 ```
 
@@ -24,7 +25,7 @@ _Note: It is not recommended to use the built in `daemonize` functionality in Sn
 
 
 ### Handler Initialization Parameters
-If you want to pass a standard set of initialiazation parameters to your handlers such as a database client connection or environment parameters, you can define them here.  Any handler parameters defined here will be passed as Ruby 2.0 named parameters to the `initialize` method in your handlers.
+If you want to pass a standard set of initialization parameters to your handlers such as a database client connection or environment parameters, you can define them here.  Any handler parameters defined here will be passed as Ruby 2.0 named parameters to the `initialize` method in your handlers.
 ```ruby
 handler_params = {
   :debug_mode => true
@@ -37,21 +38,21 @@ The worker configuration is where you define the RabbitMQ exchange and queue nam
 The example below configures a worker capable of distributing StreamActivity messages to registered handlers.
 ```ruby
 worker_config = {
-  :enable_dlx       => true,
+  :enable_retry     => true,
   :enclosure        => TestEnclosure,
-  :exchange_name    => ENV.fetch('STREAM_ACTIVITY_EXCHANGE', 'stream.e.topic.stream-test.stream_activity'),
-  :handler_params   => handler_params,
-  :queue_name       => ENV.fetch('STREAM_ACTIVITY_QUEUE', 'q.realself-sample-daemon.stream_activity')
+  :exchange_name    => ENV.fetch('STREAM_ACTIVITY_EXCHANGE', 'your-project.stream_activity'),
+  :handler_params   => handler_params, # passed as named parameters
+  :queue_name       => ENV.fetch('STREAM_ACTIVITY_QUEUE', 'your-project.stream_activity')
 }
 
 RealSelf::Daemon::StreamActivityWorker.configure(worker_config)
 ```
 Parameter | type | Description
 ---|---|---
-`enable_dlx` | bool | Route `:reject`ed messages to a dead letter exchange of the name `dlx.[YOUR QUEUE NAME]`
-`enclosure` | Module | (optinal) Provides a common location for the implementation of exception handling across all handler instances. See [Enclosures](Implementing-Handlers#enclosures).
+`enable_retry` | bool | Route `:reject`ed messages to a dead letter exchange of the name `dlx.[YOUR QUEUE NAME]`
+`enclosure` | Module | (optional) Provides a common location for the implementation of exception handling across all handler instances. See [Enclosures](Implementing-Handlers#enclosures).
 `exchange_name` | String | The RabbitMQ exchange name
-`handler_params` | Hash | Initialization parameters for handler instances
+`handler_params` | Hash | Initialization for handler instances, passed as named parameters to handler constructors
 `queue_name` | String | The RabbitMQ queue name
 
 ### Monitoring & Metrics
