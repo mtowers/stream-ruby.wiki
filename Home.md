@@ -1,6 +1,6 @@
 **`stream-ruby`** is a production-tested framework for creating social status feeds and asynchronous event processing.
 
-Based on combination of free and open source technologies, it has proven to be a robust and resilient framework responsible for routing and processing millions of application events daily.
+Based on combination of free and open source technologies, it has proven to be a robust and resilient framework responsible for routing and asychronously processing over 30 million application events daily.
 
 ### Getting Started
 * TODO [Why We Built It](Why-We-Built-It) - What problems needed solving and what alternatives are out there?
