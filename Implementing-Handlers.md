@@ -4,8 +4,8 @@ A stream handler may be implemented as a simple Ruby class that meets the follow
 
 1.  Include the [`RealSelf::Handler` module](https://github.com/RealSelf/stream-ruby/tree/master/lib/realself/handler) that matches the document type of the expected activity.
 1. Implement the `handle` method.
-1. Call `register_handler` the routing key and activity type that the handler consumes.
-1. (optional) Error handling with an Enclosure
+1. Call `register_handler` with the routing key and activity type that the handler consumes.
+1. (optional) Implement custom error handling with an [`Enclosure`](https://github.com/RealSelf/stream-ruby/wiki/Implementing-Handlers#enclosures)
 
 ```ruby
 class MyActivityHandler
@@ -32,7 +32,7 @@ RealSelf::Handler::Digest
 ```
 
 ### `initialize`
-Implementing an `initialize` method is required only if you wish to pass custom arguments to the handler class when it is instantiated.  e.g. database connection, environmet flags, etc.  The parameters will be passed as Ruby 2.0-style [keyword arguments](http://ruby.about.com/od/beginningruby/ss/Keyword-Arguments.htm) as defined in your [worker configuration](Daemon-Configuration#worker-configuration).
+Implementing an `initialize` method is required only if you wish to pass custom arguments to the handler class when it is instantiated.  e.g. database connection, environment flags, etc.  The parameters will be passed as Ruby 2.0-style [keyword arguments](http://ruby.about.com/od/beginningruby/ss/Keyword-Arguments.htm) as defined in your [worker configuration](Daemon-Configuration#worker-configuration).
 ```ruby
 def initialize(db_client:, debug:)
   ...
@@ -48,13 +48,17 @@ Handler Type | Parameter Type
 `RealSelf::Handler::StreamActivity` | `RealSelf::Stream::StreamActivity`
 `RealSelf::Handler::Digest` | `RealSelf::Stream::Digest`
 
-The return values from `handle` follow the Sneakers [Message Handling Semantics](https://github.com/jondot/sneakers/wiki/Message-handling-semantics) and can be one of the following:
+The return values from `handle` follow the Sneakers [Message Handling Semantics](https://github.com/jondot/sneakers/wiki/Message-handling-semantics) :arrow_upper_right: and can be one of the following:
 
 Response | Description
 ---|---
 `:ack` | The message was successfully handled
-`:requeue` | The message was NOT handled.  Requeue for another attempt
-`:reject` | The message was NOT handled.  If configured, the message will be routed to your dead letter exchange. otherwise it will be dropped.
+`:requeue` | The message was NOT handled.  Requeue for another attempt.*
+`:reject` | The message was NOT handled.  Discard the message an continue.**
+
+* NOTE: If you are using the [`MaxRetry`](https://github.com/jondot/sneakers/blob/master/lib/sneakers/handlers/maxretry.rb) :arrow_upper_right: handler, `:requeue` messages will NOT cause the retry count to be incremented.  Messages are simply rerouted back to the originating queue.
+
+** If you are using the [`MaxRetry`](https://github.com/jondot/sneakers/blob/master/lib/sneakers/handlers/maxretry.rb) :arrow_upper_right: handler in your [Daemon Configuration](https://github.com/RealSelf/stream-ruby/wiki/Daemon-Configuration), `:reject` messages will be requeued and retried for a specified number of attempts.  When all attempts are exhausted, the message will be routed to an error queue.  See also: [Retry](https://github.com/jondot/sneakers/wiki/Retry) :arrow_upper_right: 
 
 ### `register_handler`
 The `register_handler` method is provided by the included handler module and serves to bind your RabbitMQ queue to the appropriate routing keys and route messages with matching keys to the appropriate handler(s).  The method takes a single argument that matches the routing key and activity prototype associated with the current handler and _must be called at class-load time_.
