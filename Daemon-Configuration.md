@@ -10,7 +10,7 @@ Sneakers.configure({
   :durable          => true,
   :env              => ENV.fetch('DAEMON_ENV','development'),
   :exchange_type    => 'topic',
-  :handler          => Sneakers::Handlers::Maxretry, # enables retries on error
+  :handler          => Sneakers::Handlers::Maxretry, # (optional) enables retries on error
   :heartbeat        => 100,
   :log              => ENV.fetch('DAEMON_LOG', STDOUT),
   :metrics          => (Sneakers::Metrics::NewrelicMetrics.new if ENV['NEW_RELIC_LICENSE_KEY']),
