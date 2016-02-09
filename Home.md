@@ -5,7 +5,7 @@ Based on combination of free and open source technologies, it has proven to be a
 ### Getting Started
 * TODO [Why We Built It](Why-We-Built-It) - What problems needed solving and what alternatives are out there?
 * [Service Topology](Service-Topology) - Logical network architecture diagram
-* [Installation](Installation) - Setting up required dependencies (mongodb, rabbitmq)
+* [Installation](Installation) - Setting up required dependencies (Ruby, mongodb, rabbitmq)
 * [Publishing an Activity](Publishing-an-Activity) - How to create an Activity and publish it to RabbitMQ.
 * [Processing Activities](Processing-Activities) - How to create a stream daemon and attach it to RabbitMQ
 
