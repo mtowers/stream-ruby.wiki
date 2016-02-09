@@ -16,7 +16,6 @@ class MyActivityHandler
   def handle activity
     RealSelf::logger.info "[#{Time.now}] HANDLER HANDLING: #{activity}"
 
-    :ack
   end
 
   register_handler 'user.upload.photo'
