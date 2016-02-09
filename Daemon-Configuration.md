@@ -6,10 +6,11 @@ The sample-daemon uses standard [Sneakers configuration options](https://github.
 Sneakers.configure({
   :ack              => true,
   :amqp             => ENV.fetch('RABBITMQ_URL', 'amqp://guest:guest@localhost:5672'),
-  :daemonize        => false,
+  :daemonize        => false, # use with caution
   :durable          => true,
   :env              => ENV.fetch('DAEMON_ENV','development'),
   :exchange_type    => 'topic',
+  :handler          => Sneakers::Handlers::Maxretry, # enables retries on error
   :heartbeat        => 100,
   :log              => ENV.fetch('DAEMON_LOG', STDOUT),
   :metrics          => (Sneakers::Metrics::NewrelicMetrics.new if ENV['NEW_RELIC_LICENSE_KEY']),
