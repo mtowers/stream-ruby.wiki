@@ -176,7 +176,7 @@ end
 
 ---
 ### Stateful
-The `Stateful` module provides methods for managing a number of states(includes unread_count among other states) in a newsfeed.  It accomplishes this by creating a new collection in MongoDB whose name is the same as that used for the feed, suffixed with `state`.  e.g. `user.newsfeed.state`.
+The `Stateful` module provides methods for managing a number of [states](https://github.com/RealSelf/stream-ruby/wiki/States) (includes unread_count among other states) in a newsfeed.  It accomplishes this by creating a new collection in MongoDB whose name is the same as that used for the feed, suffixed with `state`.  e.g. `user.newsfeed.state`.
 
 `Stateful` also exposes an `ensure_index()` method that will create a MongoDB index on the `state` collection.  `ensure_index()` is idempotent and may be safely called more than once.  Unless otherwise requested, the index will be created in the background and will only be created once on the first invocation of this method.
 
