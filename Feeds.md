@@ -142,7 +142,9 @@ end
 ```
 
 ---
-### UnreadCountable
+### UnreadCountable [DEPRECATED]
+Note: This mixin module will be removed on next major release, use `Stateful` module instead.
+
 The `UnreadCountable` module provides methods for managing a count of unread items in a newsfeed.  It accomplishes this by creating a new collection in MongoDB whose name is the same as that used for the feed, suffixed with `unread_count`.  e.g. `user.newsfeed.unread_count`.
 
 `UnreadCountable` also exposes an `ensure_index()` method that will create a MongoDB index on the `unread_count` collection.  `ensure_index()` is idempotent and may be safely called more than once.  Unless otherwise requested, the index will be created in the background and will only be created once on the first invocation of this method.
@@ -162,6 +164,48 @@ class MyNewsfeed < RealSelf::Feed::Permanent
     owner = stream_activity.owner
 
     return unless 'user' == owner.type # only store newsfeeds for users
+
+    result = insert(owner, stream_activity)
+    increment_unread_count(owner) if 1 == result.n # only increment if a document was successfully added
+  end
+
+  register_handler('user.upload.photo')
+end
+```
+
+---
+### Stateful
+The `Stateful` module provides methods for managing a number of states(includes unread_count among other states) in a newsfeed.  It accomplishes this by creating a new collection in MongoDB whose name is the same as that used for the feed, suffixed with `state`.  e.g. `user.newsfeed.state`.
+
+`Stateful` also exposes an `ensure_index()` method that will create a MongoDB index on the `state` collection.  `ensure_index()` is idempotent and may be safely called more than once.  Unless otherwise requested, the index will be created in the background and will only be created once on the first invocation of this method.
+
+`Stateful` may be mixed in to any feed type.
+It replaces `UnreadCountable` mixin.
+
+States that `RealSelf::Feed::Stateful` provide includes:
+* `State::UnreadCountable`
+* `State::Bookmarkable`
+* `State::Sessioned`
+
+See [stateful.rb](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/feed/stateful.rb)
+* See [unread_countable.rb](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/feed/state/unread_countable.rb)
+* See [bookmarkable.rb](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/feed/state/bookmarkable.rb)
+* See [sessioned.rb](https://github.com/RealSelf/stream-ruby/blob/master/lib/realself/feed/state/sessioned.rb)
+
+```ruby
+class MyNewsfeed < RealSelf::Feed::Permanent
+  FEED_NAME = :newsfeed.freeze
+
+  include Handler::StreamActivity
+  include RealSelf::Feed::Stateful
+
+  def handle(stream_activity)
+    owner = stream_activity.owner
+
+    return unless 'user' == owner.type # only store newsfeeds for users
+    remove_bookmark(owner) unless is_session_alive?(owner) # Remove previously remembered position if session is dead
+
+    touch_session(owner) # start/extend this user's session.
 
     result = insert(owner, stream_activity)
     increment_unread_count(owner) if 1 == result.n # only increment if a document was successfully added
