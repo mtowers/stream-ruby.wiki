@@ -13,7 +13,8 @@ The base classes for the supported feed types include implementations for insert
 Feeds may optionally support additional features through the use of mixed in modules.
 * [Getable](#getable)
 * [Redactable](#redactable)
-* [UnreadCountable](#unreadcountable)
+* [UnreadCountable](#unreadcountable) [Deprecated]
+* [Stateful](#stateful)
 
 ---
 ### Permanent
