@@ -10,7 +10,7 @@ See [stateful.rb](https://github.com/RealSelf/stream-ruby/blob/master/lib/realse
 
 ---
 ### Example
-A Feed that maintains an user's last read position by placing a bookmark, and this bookmark will get auto reset if that user goes inactive for more than 60 minutes.
+A Feed that maintains user's last read position by placing a bookmark, and this bookmark will get auto reset if that user goes inactive for more than 60 minutes.
 ```ruby
 class MyNewsfeed < RealSelf::Feed::Permanent
   FEED_NAME = :newsfeed.freeze
