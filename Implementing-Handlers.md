@@ -88,14 +88,19 @@ module MyEnclosure
       yield
       :ack
 
-    rescue ArgumentError => ae
-      RealSelf::logger.warn "Handler Warning - #{ae.message}"
-      :requeue
+    rescue SomeUnrecoverableError => sue
+      RealSelf::logger.error "Handler Error - #{sue.message}"
+      :error # route the message to the error queue
 
-    rescue StandardError => se
-      RealSelf::logger.error "Handler Error - #{se.message}"
-      :reject
+    rescue SomeTransientError => ste
+      RealSelf::logger.warn "Handler Warning - #{ste.message}"
+      :reject # route to the retry queue
     end
+
+    # Use catch-all rescue with caution
+    rescue => e
+      RealSelf::logger.error "Unknown Handler Error - #{e.message}"
+      :error # route the message to the error queue
   end
 end
 ```
