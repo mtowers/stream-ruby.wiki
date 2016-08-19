@@ -196,6 +196,7 @@ See [stateful.rb](https://github.com/RealSelf/stream-ruby/blob/master/lib/realse
 ```ruby
 class MyNewsfeed < RealSelf::Feed::Permanent
   FEED_NAME = :newsfeed.freeze
+  BOOKMARK_KEY = :sessioned_bookmark.freeze
 
   include Handler::StreamActivity
   include RealSelf::Feed::Stateful
@@ -204,7 +205,7 @@ class MyNewsfeed < RealSelf::Feed::Permanent
     owner = stream_activity.owner
 
     return unless 'user' == owner.type # only store newsfeeds for users
-    remove_bookmark(owner) unless is_session_alive?(owner) # Remove previously remembered position if session is dead
+    remove_bookmark(owner, BOOKMARK_KEY) unless is_session_alive?(owner) # Remove previously remembered position if session is dead
 
     touch_session(owner) # start/extend this user's session.
 
