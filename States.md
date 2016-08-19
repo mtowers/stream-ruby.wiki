@@ -14,6 +14,7 @@ A Feed that maintains user's last read position by placing a bookmark, and this 
 ```ruby
 class MyNewsfeed < RealSelf::Feed::Permanent
   FEED_NAME = :newsfeed.freeze
+  BOOKMARK_KEY = :sessioned_bookmark.freeze
   SESSION_EXPIRE_AFTER_SECONDS = 60 * 60 # 60 minutes. If not defined, default to 30 minutes
 
   include Handler::StreamActivity
@@ -23,7 +24,7 @@ class MyNewsfeed < RealSelf::Feed::Permanent
     owner = stream_activity.owner
 
     return unless 'user' == owner.type # only store newsfeeds for users
-    remove_bookmark(owner) unless is_session_alive?(owner) # Remove previously remembered position if session is dead
+    remove_bookmark(owner, BOOKMARK_KEY) unless is_session_alive?(owner) # Remove previously remembered position if session is dead
 
     touch_session(owner) # start/extend this user's session.
 
@@ -36,13 +37,13 @@ class MyNewsfeed < RealSelf::Feed::Permanent
 
     # page using remembered position if session is alive, and before/after param is not specified.
     if before.nil? && after.nil? && is_session_alive?(owner)
-      after = get_bookmark(owner)[:position].to_s
+      after = get_bookmark(owner, BOOKMARK_KEY).to_s
     end
 
     touch_session(owner) # Custom logic to extend/start user's session when users request for their feed
     feeds = super(owner, count, before, after, query, include_owner, sort) # Calls Getable#get.
     
-    set_bookmark(owner, feeds[:stream_items][0][:id]) # Place the bookmark at the first returned feed item
+    set_bookmark(owner, feeds[:stream_items][0][:id], BOOKMARK_KEY) # Place the bookmark at the first returned feed item
     feeds
   end
 
