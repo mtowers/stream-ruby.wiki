@@ -37,7 +37,7 @@ class MyNewsfeed < RealSelf::Feed::Permanent
 
     # page using remembered position if session is alive, and before/after param is not specified.
     if before.nil? && after.nil? && is_session_alive?(owner)
-      after = get_bookmark(owner, BOOKMARK_KEY).to_s
+      after = get_bookmark(owner, BOOKMARK_KEY)
     end
 
     touch_session(owner) # Custom logic to extend/start user's session when users request for their feed
