@@ -36,3 +36,5 @@ activity  = RealSelf::Stream::Activity.new(
 
 publisher.publish(activity, activity.prototype, RealSelf::ContentType::ACTIVITY)
 ```
+
+⚠️  Event publishing with the `bunny` gem and by extension `stream-ruby`, is NOT thread-safe.  While some attempts have been made in the implementation of the Publisher class to ameliorate this problem, the code should not be considered safe to run in a multi-threaded environment.  The preferred scaling strategy for publishing is to spawn multiple isolated processes.
