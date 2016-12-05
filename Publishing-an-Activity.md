@@ -27,14 +27,12 @@ actor     = RealSelf::Stream::Objekt.new('user', 1234)
 verb      = 'upload'
 object    = RealSelf::Stream::Objekt.new('photo', 4567)
 
-activity  = RealSelf::Stream::Activity.create(2,
+activity  = RealSelf::Stream::Activity.new(
               "#{actor.type}(#{actor.id}) #{verb} #{object.type}(#{object.id})",
               DateTime.now,
               actor,
               verb,
-              object,
-              nil,
-              nil)
+              object)
 
 publisher.publish(activity, activity.prototype, RealSelf::ContentType::ACTIVITY)
 ```
