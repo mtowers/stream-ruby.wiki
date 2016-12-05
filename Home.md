@@ -20,7 +20,7 @@ Based on combination of free and open source technologies, it has proven to be a
 ### Examples
 * [Sample Stream Service](https://github.com/RealSelf/sample-stream-service) :arrow_upper_right: - A reference implementation of a stream service including:
   * [Fanout Handler](https://github.com/RealSelf/sample-stream-service/blob/master/lib/fanout_handler.rb) - A sample daemon handler that will accept new activities, look up followers, publish 'fanned out' stream activities
-  * TODO: [Elastic Search Indexer](Elastic-Search-Indexer) - A sample handler that will continuously update Elastic Search indexes based on application events.
+  * [Elastic Search Indexer](https://github.com/RealSelf/sample-stream-service/blob/master/lib/index_handler.rb) - A sample handler that will continuously update Elastic Search indexes based on application events.
   * [Newsfeed Handler](https://github.com/RealSelf/sample-stream-service/blob/master/lib/newsfeed.rb) - A sample handler for creating unique social news feeds for users. 
   * [REST Service](https://github.com/RealSelf/sample-stream-service/blob/master/lib/rest_app.rb) - A sample REST service for managing a social graph of follow relationships, paged retrieval of a user newsfeed, unread item counts for newsfeeds and synchronous fanout of new activities.
 
